@@ -3,7 +3,7 @@ Contributors: yozigo
 Tags: bot-tracking, analytics, crawlers, ai-search
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.1.4
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires PHP: 7.2
@@ -14,12 +14,13 @@ Tracks visits and sends them to your Yozigo GEO dashboard for bot/AI-crawler and
 
 Yozigo GEO is a lightweight plugin that reports front-end page visits on your WordPress site to the Yozigo GEO collector service, which classifies each one (bot vs. human, and which AI crawler) using its own regularly-updated bot registry.
 
-This plugin requires a Yozigo GEO account. It sends nothing until you enter your API key on its settings page; without a key it does not run at all.
+This plugin requires a Yozigo GEO account. It sends nothing until you enter your API key on its settings page; without a key the tracker does not run at all.
 
 Features include:
 - **Bot & AI Crawler Tracking**: Every page visit is reported to the collector, which classifies it against a centrally maintained bot registry (Googlebot, Bingbot, GPTBot, ClaudeBot, and more) — kept current without a plugin update.
 - **Accurate AI Traffic Share**: Because human visits are reported too, the dashboard can compute real AI-traffic-share percentages, not just raw bot counts.
 - **Performance**: The tracking call is non-blocking so it never slows down a real visitor's page load.
+- **Site fixes**: When you press Apply on a fix in your Yozigo GEO dashboard, the dashboard can save a redirect for a broken link, your site's /llms.txt file, or a page's canonical URL, social-sharing meta tags and JSON-LD structured data through this plugin, and Undo removes it again. Only an administrator's application password can make these changes; the plugin serves the redirects and /llms.txt to visitors and prints the page tags in the page's <head>.
 
 == External services ==
 
@@ -74,6 +75,10 @@ On the Plugins page of your Yozigo GEO dashboard, under your organisation's acco
 3. Settings → Privacy → Policy Guide: the plugin's suggested wording for your site's own privacy policy, added automatically once it is active.
 
 == Changelog ==
+
+= 1.2.0 =
+* Site fixes: the Yozigo GEO dashboard can now save redirects and your site's /llms.txt through this plugin (REST routes under yozigo-geo/v1, administrators only). The plugin answers a redirected path with a 301 to a page on your own site and serves /llms.txt as plain text. Deleting the plugin removes both.
+* Page head fixes: the dashboard can also save a page's canonical URL, og:/article:/twitter:/description meta tags and JSON-LD (REST route yozigo-geo/v1/head); a saved canonical replaces the one WordPress, Yoast SEO or Rank Math would print. Deleting the plugin removes them.
 
 = 1.1.4 =
 * Plugin review compliance: every $_SERVER read is sanitized, the page path and query string are both read from the request URI via esc_url_raw (which keeps percent-encoded and non-ASCII paths intact), hooks use named functions, and "Tested up to" is WordPress 7.1.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Yozigo GEO — Track AI Bots, Crawlers and LLM Referral Traffic
  * Description: Tracks visits and sends them to Yozigo GEO analytics for bot/AI-crawler and traffic-share reporting.
- * Version: 1.1.4
+ * Version: 1.2.0
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Requires at least: 5.0
@@ -22,6 +22,7 @@ if (!defined('YOZIGO_GEO_TRACK_ENDPOINT')) {
 
 require_once plugin_dir_path(__FILE__) . 'admin/settings-page.php';
 require_once plugin_dir_path(__FILE__) . 'includes/geo-tracker.php';
+require_once plugin_dir_path(__FILE__) . 'includes/site-fixes.php';
 
 add_action('admin_menu', 'yozigo_geo_add_settings_menu');
 
